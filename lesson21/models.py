@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Column, Integer, String, UUID
 from sqlalchemy.orm import declarative_base, relationship
 
 
@@ -16,7 +16,7 @@ Base = declarative_base()
 
 class ORMUser(Base):
     __tablename__ = 'user'
-    id = Column(Integer, primary_key=True)
+    id = Column(UUID, primary_key=True)
     name = Column(String)
     age = Column(Integer)
 
@@ -27,3 +27,10 @@ class ORMUser(Base):
 
     # def __eq__(self, other):
     #     return self.name == other.name and self.age == other.age
+
+class Course(Base):
+    __tablename__ = 'course'
+    id = Column(UUID, primary_key=True)
+    course_name = Column(String)
+
+

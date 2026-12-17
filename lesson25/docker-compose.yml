@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+
+  own_tests:
+    image: auto-tests:latest
+    volumes:
+      - "./capture:/tests/screenshots"
+      - "./reports:/tests/reports"

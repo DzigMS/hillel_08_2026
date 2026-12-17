@@ -2,7 +2,7 @@ import psycopg2
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from lesson21.models import User
+from lesson21.models import User, Base
 
 connection = psycopg2.connect(
     host='localhost',
@@ -13,6 +13,7 @@ connection = psycopg2.connect(
 )
 engine = create_engine('postgresql+psycopg2://postgres:password@localhost:5678/postgres')
 Session = sessionmaker(bind=engine)
+Base.metadata.create_all(engine)
 
 def get_all_users_legacy():
     cursor = connection.cursor()
